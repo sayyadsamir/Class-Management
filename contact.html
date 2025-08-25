@@ -17,65 +17,66 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
 
 </head>
+
 <body>
     <!-- navbar -->
 
-          <div class="top-bar">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-clock"></i>
-                    <span>00:00 to 20:00 | For Admissions Contact:</span>
-                </div>
-                <span class="contact-divider">|</span>
+    <div class="top-bar">
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <span>00:00 to 20:00 | For Admissions Contact:</span>
+            </div>
+            <span class="contact-divider">|</span>
             <div class="contact-item">
                 <i class="fas fa-phone-alt"></i>
                 <span>9890591942</span>
             </div>
         </div>
+    </div>
+
+    <!-- Navigation bar -->
+    <nav class="navbar ">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="logo-text">SAISAMARTH</div>
         </div>
 
-        <!-- Navigation bar -->
-        <nav class="navbar ">
-            <div class="logo">
-                <div class="logo-icon">
-                    <i class="fas fa-graduation-cap"></i>
-                </div>
-                <div class="logo-text">SAISAMARTH</div>
-            </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li>
+                <a href="#">Courses <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="cources.html">Science Programs</a></li>
+                    <li><a href="#">Commerce Programs</a></li>
+                    <li><a href="#">Arts Programs</a></li>
+                    <li><a href="#">Professional Courses</a></li>
+                    <li><a href="#">Short Term Courses</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#">Results <i class="fas fa-chevron-down"></i></a>
+                <ul class="dropdown">
+                    <li><a href="result.html">2023 Results</a></li>
+                    <li><a href="result.html">2022 Results</a></li>
+                    <li><a href="#">2021 Results</a></li>
+                    <li><a href="#">Topper Stories</a></li>
+                    <li><a href="#">Rank Holders</a></li>
+                </ul>
+            </li>
+            <li><a href="gallary.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li>
-                    <a href="#">Courses <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown">
-                        <li><a href="cources.html">Science Programs</a></li>
-                        <li><a href="#">Commerce Programs</a></li>
-                        <li><a href="#">Arts Programs</a></li>
-                        <li><a href="#">Professional Courses</a></li>
-                        <li><a href="#">Short Term Courses</a></li>
-                    </ul>
-                </li>
-                <li>
-                    <a href="#">Results <i class="fas fa-chevron-down"></i></a>
-                    <ul class="dropdown">
-                        <li><a href="result.html">2023 Results</a></li>
-                        <li><a href="result.html">2022 Results</a></li>
-                        <li><a href="#">2021 Results</a></li>
-                        <li><a href="#">Topper Stories</a></li>
-                        <li><a href="#">Rank Holders</a></li>
-                    </ul>
-                </li>
-                <li><a href="gallary.html">Gallery</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </nav>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
 
     <main class="container my-4 my-md-5">
         <div class="row g-4 g-lg-5">
@@ -244,7 +245,7 @@
     <!-- Bootstrap JS (optional if you need dropdowns/validation scripts) -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-            const hamburger = document.querySelector('.hamburger');
+        const hamburger = document.querySelector('.hamburger');
         const navLinks = document.querySelector('.nav-links');
 
         hamburger.addEventListener('click', () => {

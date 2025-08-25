@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="index.css">
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+       
+      
+    </style>
+</head>
+<body>
+    <header>
+              <div class="top-bar">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span>00:00 to 20:00 | For Admissions Contact:</span>
+                </div>
+                <span class="contact-divider">|</span>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>9890591942</span>
+            </div>
+         
+        </div>
+        </div>
+
+        <!-- Navigation bar -->
+        <nav class="navbar ">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">SAISAMARTH</div>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li>
+                    <a href="#">Courses <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="cources.html">Science Programs</a></li>
+                        <li><a href="#">Commerce Programs</a></li>
+                        <li><a href="#">Arts Programs</a></li>
+                        <li><a href="#">Professional Courses</a></li>
+                        <li><a href="#">Short Term Courses</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Results <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown">
+                        <li><a href="result.html">2023 Results</a></li>
+                        <li><a href="result.html">2022 Results</a></li>
+                        <li><a href="result.html">2021 Results</a></li>
+                        <li><a href="result.html">Topper Stories</a></li>
+                        <li><a href="result.html">Rank Holders</a></li>
+                    </ul>
+                </li>
+                <li><a href="gallary.html">Gallery</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+    <header class="shadow-xl">
+        <div class="container mx-auto px-4 py-6 text-center">
+            <h1 class="text-4xl font-bold">Gallery</h1>
+            <p class="text-gray-600 mt-2 text-lg"></p>
+            <div class="flex justify-center mt-4">
+                <div style="width:96px;height:6px;border-radius:999px; background: linear-gradient(90deg, var(--primary), var(--primary-dark));"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Gallery Container -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Gallery Stats -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center bg-white rounded-full px-6 py-3 shadow-lg" style="border:1px solid var(--border);">
+                <span style="color:var(--primary); font-weight:600;">All Image: </span>
+                <span class="ml-2" id="total-images" style="color:var(--primary-dark); font-weight:700;">15</span>
+            </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="gallery-grid grid gap-4 mb-8">
+            <!-- Images populated by JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center items-center space-x-6 mt-12">
+            <button id="prev-btn" class="pagination-btn btn-gradient px-6 py-3 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                ← Back
+            </button>
+            <div id="page-info" class="bg-white px-6 py-3 rounded-full shadow-lg font-bold text-indigo-800 border-2" style="border-color:var(--border); color:var(--secondary);">
+                Page 1 of 2
+            </div>
+            <button id="next-btn" class="pagination-btn btn-gradient px-6 py-3 rounded-full font-semibold">
+                Next →
+            </button>
+        </div>
+    </main>
+
+    <!-- Modal for Zoomed Image -->
+    <div id="image-modal" class="fixed inset-0 hidden z-50 flex items-center justify-center p-4 modal">
+        <div class="relative w-full h-full flex items-center justify-center">
+            <button id="modal-prev"
+                class="nav-btn absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 text-black rounded-full w-12 h-12 flex items-center justify-center hover:bg-opacity-100 text-xl font-bold z-10 shadow-lg">
+                ←
+            </button>
+
+            <button id="modal-next"
+                class="nav-btn absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 text-black rounded-full w-12 h-12 flex items-center justify-center hover:bg-opacity-100 text-xl font-bold z-10 shadow-lg">
+                →
+            </button>
+
+            <img id="modal-image" class="zoom-image" src="" alt="Zoomed image">
+
+            <button id="close-modal"
+                class="absolute top-4 right-6 bg-white bg-opacity-90 text-black rounded-full w-12 h-12 flex items-center justify-center hover:bg-opacity-100 text-xl font-bold shadow-lg">
+                ×
+            </button>
+
+            <div id="image-caption" class="absolute text-white p-4 rounded-xl text-center backdrop-blur-sm">
+                <p class="text-lg font-semibold"></p>
+            </div>
+
+            <div id="image-counter" class="absolute top-4 left-4 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
+                1 / 15
+            </div>
+        </div>
+    </div>
+        <footer class="site-footer mt-5">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <h2>
+                            <img class="nav_logo" src="https://ssisc.in/assets/email-logo-Zi0qM2ZO.png" alt="">
+                        </h2>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="links-column">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="">Home</a></li>
+                            <li><a href="">About</a></li>
+                            <li><a href="">Contact</a></li>
+
+                        </ul>
+                    </div>
+
+                    <div class="links-column">
+                        <h3>Important Links</h3>
+                        <ul>
+                            <li><a href="">Brochure</a></li>
+                            <li><a href="">Gallery </a></li>
+                            <li><a href="">Results</a></li>
+
+                        </ul>
+                    </div>
+
+                    <div class="links-column">
+                        <h3>Contact Us</h3>
+                        <ul>
+                            <li><a href=""><i class="fa-solid fa-phone-volume"
+                                        style="margin-right:8px;"></i>8080223118</a></li>
+                            <li><a href=""><i class="fa-solid fa-phone-volume"
+                                        style="margin-right:8px;"></i>8080223118</a></li>
+                            <li><a href=""><i class="fa-solid fa-phone-volume"
+                                        style="margin-right:8px;"></i>8080223118</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Your Company Name. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const galleryData = [
+          { src: "https://img.freepik.com/premium-photo/empty-classroom-education-university_78895-95.jpg" },
+          { src: "https://img.freepik.com/premium-photo/empty-chairs-tables-room_1048944-11523001.jpg" },
+          { src: "https://img.freepik.com/premium-photo/empty-classroom-education-university_78895-95.jpg" },
+          { src: "https://img.freepik.com/premium-photo/asian-students-taking-exam_33745-1142.jpg?w=1060" },
+          { src: "https://img.freepik.com/premium-photo/college-students-writing-final-examination-papers-classroom-concentrately_201468-2567.jpg?w=1060" },
+          { src: "https://img.freepik.com/premium-photo/students-studying-classroom_1048944-11048294.jpg" },
+          { src: "https://img.freepik.com/premium-photo/back-education-children-classroom-learning-math-lesson-problem-solving-japan-academy-kids-teacher-attention-school-studying-assessment-information-future-exam_590464-519401.jpg?w=1060" },
+          { src: "https://img.freepik.com/premium-photo/asian-students-taking-exam_33745-1142.jpg?uid=R206727801" },
+          { src: "https://img.freepik.com/premium-photo/class-university-with-outstanding-empty-with-wooden-tables_67651-52.jpg?uid=R206727801" },
+          { src: "https://img.freepik.com/free-photo/room-interior-design_23-2148899439.jpg?uid=R206727801" },
+          { src: "https://img.freepik.com/premium-photo/books-arranged-shelf-library_1048944-19454113.jpg?w=1060" },
+          { src: "https://img.freepik.com/premium-photo/books-arranged-shelf-library_1048944-19454113.jpg?w=1060" },
+          { src: "https://img.freepik.com/free-photo/international-students-day-blonde-pretty-girl-red-checked-shirt-happily-pointing-finger_140725-162082.jpg" },
+          { src: "https://img.freepik.com/premium-psd/student-with-thumbs-up-holding-books-smiling_1287839-636.jpg?w=1060" },
+          { src: "https://img.freepik.com/premium-photo/young-student-girl-with-backpack-books_488220-14113.jpg" }
+        ];
+
+        const itemsPerPage = 10;
+        let currentPage = 1;
+        const totalPages = Math.ceil(galleryData.length / itemsPerPage);
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageInfo = document.getElementById('page-info');
+        const totalImagesSpan = document.getElementById('total-images');
+        const modal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const imageCaption = document.getElementById('image-caption');
+        const closeModal = document.getElementById('close-modal');
+        const modalPrev = document.getElementById('modal-prev');
+        const modalNext = document.getElementById('modal-next');
+        const imageCounter = document.getElementById('image-counter');
+
+        let currentModalIndex = 0;
+        totalImagesSpan.textContent = galleryData.length;
+
+        function renderGallery() {
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const currentItems = galleryData.slice(startIndex, endIndex);
+
+            galleryGrid.innerHTML = '';
+
+            currentItems.forEach((item, idx) => {
+                const index = startIndex + idx;
+                const wrapper = document.createElement('div');
+                wrapper.className = 'gallery-item rounded-xl';
+
+                wrapper.innerHTML = `
+                    <div class="relative">
+                        <img src="${item.src}" alt="image-${index}" />
+                        <div class="image-overlay">🔍 View</div>
+                    </div>
+                    <div class="meta">
+                        <p class="text-sm text-gray-700 text-center font-medium"></p>
+                    </div>
+                `;
+
+                wrapper.addEventListener('click', () => openModal(index));
+                galleryGrid.appendChild(wrapper);
+            });
+
+            pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        function openModal(index) {
+            currentModalIndex = index;
+            updateModalImage();
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateModalImage() {
+            const item = galleryData[currentModalIndex];
+            modalImage.src = item.src;
+            imageCaption.querySelector('p').textContent = item.caption || '';
+            imageCounter.textContent = `${currentModalIndex + 1} / ${galleryData.length}`;
+            modalPrev.style.display = currentModalIndex === 0 ? 'none' : 'flex';
+            modalNext.style.display = currentModalIndex === galleryData.length - 1 ? 'none' : 'flex';
+        }
+
+        function showPreviousImage() {
+            if (currentModalIndex > 0) { currentModalIndex--; updateModalImage(); }
+        }
+        function showNextImage() {
+            if (currentModalIndex < galleryData.length - 1) { currentModalIndex++; updateModalImage(); }
+        }
+        function closeModalFunction() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderGallery(); }});
+        nextBtn.addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; renderGallery(); }});
+        closeModal.addEventListener('click', closeModalFunction);
+        modalPrev.addEventListener('click', showPreviousImage);
+        modalNext.addEventListener('click', showNextImage);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModalFunction(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeModalFunction();
+            else if (e.key === 'ArrowLeft') showPreviousImage();
+            else if (e.key === 'ArrowRight') showNextImage();
+        });
+
+        renderGallery();
+
+
+            const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Optional: toggle dropdowns on mobile click
+        document.querySelectorAll('.nav-links li a i').forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+                const dropdown = icon.parentElement.nextElementSibling;
+                if (dropdown) dropdown.classList.toggle('show');
+            });
+        });
+    </script>
+</body>
+</html>
